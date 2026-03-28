@@ -1,0 +1,118 @@
+# ==================== 通用忽略 ====================
+# 操作系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE 配置
+.idea/
+.vscode/
+*.pro.user
+*.pro.user.*
+CMakeLists.txt.user
+CMakeUserPresets.json
+
+# ==================== C++ / Qt 项目 ====================
+# 构建目录
+build/
+build-*/
+cmake-build-*/
+out/
+bin/
+lib/
+
+# 编译产物
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.dSYM/
+
+# Qt 生成文件
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+*.qm
+*_resource.rc
+
+# CMake 生成文件
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+*.cmake
+!CMakeLists.txt
+
+# Qt Creator 生成文件
+*.autosave
+*.qmlc
+*.jsc
+
+# ==================== Docker ====================
+# Docker 生成文件
+.docker/
+
+# ==================== 日志和临时文件 ====================
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# ==================== 测试覆盖率 ====================
+coverage/
+*.gcov
+*.gcda
+*.gcno
+
+# ==================== 打包文件 ====================
+*.tar
+*.tar.gz
+*.tar.bz2
+*.zip
+*.rar
+*.7z
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.msi
+
+# ==================== 文档生成 ====================
+docs/html/
+docs/latex/
+Doxyfile.bak
+
+# ==================== 其他 ====================
+# 本地配置文件
+.env
+.env.local
+*.local
+
+# 敏感信息
+*.pem
+*.key
+*.crt
+secrets/
+
+# 缓存
+.cache/
+__pycache__/
