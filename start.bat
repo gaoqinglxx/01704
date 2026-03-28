@@ -1,22 +1,45 @@
 @echo off
+setlocal enabledelayedexpansion
+
+REM 设置UTF-8编码
 chcp 65001 >nul
-REM ═══════════════════════════════════════════════════════════════
+
+REM ==============================================================
 REM  飞机大战 (Plane War) - Windows 傻瓜式一键启动脚本
 REM  自动检测环境、安装依赖、构建并运行游戏
 REM  
 REM  使用方法: 双击运行 start.bat
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 
-setlocal enabledelayedexpansion
+REM 颜色设置 - 简化版，适配更多终端环境
+set "GREEN="
+set "RED="
+set "YELLOW="
+set "CYAN="
+set "PURPLE="
+set "WHITE="
+set "NC="
 
-REM 颜色设置
-set "GREEN=[92m"
-set "RED=[91m"
-set "YELLOW=[93m"
-set "CYAN=[96m"
-set "PURPLE=[95m"
-set "WHITE=[97m"
-set "NC=[0m"
+REM 尝试启用ANSI颜色支持
+for /f "delims=" %%a in ('echo prompt $E ^| cmd') do set "ESC=%%a"
+if not "!ESC!"=="" (
+    set "GREEN=!ESC![92m"
+    set "RED=!ESC![91m"
+    set "YELLOW=!ESC![93m"
+    set "CYAN=!ESC![96m"
+    set "PURPLE=!ESC![95m"
+    set "WHITE=!ESC![97m"
+    set "NC=!ESC![0m"
+) else (
+    REM 如果ANSI颜色不支持，使用空字符串避免命令解析错误
+    set "GREEN="
+    set "RED="
+    set "YELLOW="
+    set "CYAN="
+    set "PURPLE="
+    set "WHITE="
+    set "NC="
+)
 
 REM 路径配置
 set "SCRIPT_DIR=%~dp0"
@@ -29,30 +52,30 @@ set "NEED_INSTALL=0"
 REM 打印横幅
 cls
 echo.
-echo %PURPLE%    ╔═══════════════════════════════════════════════════════════════════╗%NC%
-echo %PURPLE%    ║                                                                   ║%NC%
-echo %PURPLE%    ║      ██████╗ ██╗      █████╗ ███╗   ██╗███████╗                   ║%NC%
-echo %PURPLE%    ║      ██╔══██╗██║     ██╔══██╗████╗  ██║██╔════╝                   ║%NC%
-echo %PURPLE%    ║      ██████╔╝██║     ███████║██╔██╗ ██║█████╗                     ║%NC%
-echo %PURPLE%    ║      ██╔═══╝ ██║     ██╔══██║██║╚██╗██║██╔══╝                     ║%NC%
-echo %PURPLE%    ║      ██║     ███████╗██║  ██║██║ ╚████║███████╗                   ║%NC%
-echo %PURPLE%    ║      ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝                   ║%NC%
-echo %PURPLE%    ║                                                                   ║%NC%
-echo %PURPLE%    ║      ██╗    ██╗ █████╗ ██████╗                                    ║%NC%
-echo %PURPLE%    ║      ██║    ██║██╔══██╗██╔══██╗                                   ║%NC%
-echo %PURPLE%    ║      ██║ █╗ ██║███████║██████╔╝                                   ║%NC%
-echo %PURPLE%    ║      ██║███╗██║██╔══██║██╔══██╗                                   ║%NC%
-echo %PURPLE%    ║      ╚███╔███╔╝██║  ██║██║  ██║                                   ║%NC%
-echo %PURPLE%    ║       ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝                                   ║%NC%
-echo %PURPLE%    ║                                                                   ║%NC%
-echo %PURPLE%    ║                  飞机大战 - Windows 一键启动                      ║%NC%
-echo %PURPLE%    ║                                                                   ║%NC%
-echo %PURPLE%    ╚═══════════════════════════════════════════════════════════════════╝%NC%
+echo %PURPLE%    +===================================================================+%NC%
+echo %PURPLE%    |                                                                   |%NC%
+echo %PURPLE%    |      ______ __       _____ ___   __ ______                        |%NC%
+echo %PURPLE%    |      |  ___| |     |  _  | | |  | |  ___|                        |%NC%
+echo %PURPLE%    |      | |__ | |     | | | | | |  | | |__                          |%NC%
+echo %PURPLE%    |      |  __|| |     | | | | | |  | |  __|                         |%NC%
+echo %PURPLE%    |      | |   | |____ | |_| | | |__| | |___                         |%NC%
+echo %PURPLE%    |      |_|   |______|_____/ |_____/|_____|                        |%NC%
+echo %PURPLE%    |                                                                   |%NC%
+echo %PURPLE%    |      __    __  ___  ______                                       |%NC%
+echo %PURPLE%    |      | |  | | / _ \ |  _  \                                      |%NC%
+echo %PURPLE%    |      | |  | |/ /_\ \| | | |                                      |%NC%
+echo %PURPLE%    |      | |/\| ||  _  || | | |                                      |%NC%
+echo %PURPLE%    |      \  /\  /| | | || |/ /                                       |%NC%
+echo %PURPLE%    |       \/  \/ |_| |_/|___/                                        |%NC%
+echo %PURPLE%    |                                                                   |%NC%
+echo %PURPLE%    |                  飞机大战 - Windows 一键启动                      |%NC%
+echo %PURPLE%    |                                                                   |%NC%
+echo %PURPLE%    +===================================================================+%NC%
 echo.
 
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 REM  检查系统环境
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 echo %CYAN%[1/4]%NC% 检测系统环境...
 echo.
 
@@ -103,13 +126,13 @@ if "%QT_PATH%"=="" (
 
 echo.
 
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 REM  安装缺失的依赖
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 if %NEED_INSTALL% equ 1 (
-    echo %WHITE%════════════════════════════════════════════════════════════════%NC%
-    echo %WHITE%  需要安装以下依赖:%NC%
-    echo %WHITE%════════════════════════════════════════════════════════════════%NC%
+    echo %WHITE%=================================================================%NC%
+echo %WHITE%  需要安装以下依赖:%NC%
+echo %WHITE%=================================================================%NC%
     echo.
     if defined NEED_CMAKE echo     - CMake (构建工具^)
     if defined NEED_COMPILER echo     - Visual Studio Build Tools (C++ 编译器^)
@@ -117,12 +140,24 @@ if %NEED_INSTALL% equ 1 (
     echo.
     
     REM 检查 winget
-    where winget >nul 2>&1
+    :: 使用PowerShell检查winget是否可用，因为winget是PowerShell命令
+    powershell -Command "Get-Command winget -ErrorAction SilentlyContinue" >nul 2>&1
     if %errorlevel% equ 0 (
         echo %CYAN%检测到 winget，可以自动安装依赖%NC%
         echo.
-        set /p "INSTALL_CHOICE=是否自动安装? [Y/n]: "
-        if /i "!INSTALL_CHOICE!"=="" set "INSTALL_CHOICE=Y"
+        
+        REM 检查是否为非交互式环境（如脚本调用）
+        set "INSTALL_CHOICE=Y"
+        echo %CMDCMDLINE% | findstr /i /c:" /c " >nul 2>&1
+        if %errorlevel% neq 0 (
+            REM 交互式环境，询问用户
+            set /p "INSTALL_CHOICE=是否自动安装? [Y/n]: "
+            if /i "!INSTALL_CHOICE!"=="" set "INSTALL_CHOICE=Y"
+        ) else (
+            REM 非交互式环境，自动安装
+            echo %CYAN%非交互式环境检测到，自动执行安装...%NC%
+        )
+        
         if /i "!INSTALL_CHOICE!"=="Y" (
             call :install_deps_winget
         ) else (
@@ -138,13 +173,13 @@ if %NEED_INSTALL% equ 1 (
     )
 )
 
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 REM  构建游戏
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 echo.
-echo %WHITE%════════════════════════════════════════════════════════════════%NC%
+echo %WHITE%=================================================================%NC%
 echo %WHITE%  构建游戏%NC%
-echo %WHITE%════════════════════════════════════════════════════════════════%NC%
+echo %WHITE%=================================================================%NC%
 echo.
 
 REM 重新检测 Qt (可能刚安装)
@@ -209,14 +244,14 @@ if exist "%QT_PATH%\bin\windeployqt.exe" (
     echo %GREEN%[√] Qt 运行库已部署%NC%
 )
 
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 REM  启动游戏
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 :run_game
 echo.
-echo %WHITE%════════════════════════════════════════════════════════════════%NC%
+echo %WHITE%=================================================================%NC%
 echo %WHITE%  启动游戏%NC%
-echo %WHITE%════════════════════════════════════════════════════════════════%NC%
+echo %WHITE%=================================================================%NC%
 echo.
 echo   %CYAN%游戏操作说明:%NC%
 echo.
@@ -246,37 +281,70 @@ echo 按任意键退出...
 pause >nul
 exit /b 0
 
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 REM  函数: 查找 Qt 安装路径
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 :find_qt
 set "QT_PATH="
-for %%d in (
-    "C:\Qt\6.8.0\msvc2022_64"
-    "C:\Qt\6.7.0\msvc2022_64"
-    "C:\Qt\6.6.0\msvc2022_64"
-    "C:\Qt\6.5.0\msvc2022_64"
-    "C:\Qt\6.8.0\msvc2019_64"
-    "C:\Qt\6.7.0\msvc2019_64"
-    "C:\Qt\6.6.0\msvc2019_64"
-    "C:\Qt\6.5.0\msvc2019_64"
-    "C:\Qt\6.5.0\mingw_64"
-    "C:\Qt\6.6.0\mingw_64"
-    "%USERPROFILE%\Qt\6.8.0\msvc2022_64"
-    "%USERPROFILE%\Qt\6.7.0\msvc2022_64"
-    "%USERPROFILE%\Qt\6.6.0\msvc2022_64"
-    "%USERPROFILE%\Qt\6.5.0\msvc2022_64"
-) do (
-    if exist "%%~d\bin\qmake.exe" (
-        set "QT_PATH=%%~d"
+
+REM 首先尝试从环境变量或PATH查找qmake
+where qmake >nul 2>&1
+if %errorlevel% equ 0 (
+    for /f "delims=" %%a in ('where qmake') do (
+        set "QT_BIN=%%~dpa"
+        set "QT_PATH=!QT_BIN:~0,-4!"
         goto :eof
     )
 )
+
+REM 尝试从Qt默认安装路径查找（支持更多版本）
+for %%v in (6.8.0 6.7.0 6.6.0 6.5.0 6.4.0 6.3.0 6.2.0 6.1.0 6.0.0) do (
+    for %%c in (msvc2022_64 msvc2019_64 mingw_64) do (
+        set "CHECK_PATH=C:\Qt\%%v\%%c"
+        if exist "!CHECK_PATH!\bin\qmake.exe" (
+            set "QT_PATH=!CHECK_PATH!"
+            goto :eof
+        )
+        set "CHECK_PATH=%USERPROFILE%\Qt\%%v\%%c"
+        if exist "!CHECK_PATH!\bin\qmake.exe" (
+            set "QT_PATH=!CHECK_PATH!"
+            goto :eof
+        )
+        set "CHECK_PATH=D:\Qt\%%v\%%c"
+        if exist "!CHECK_PATH!\bin\qmake.exe" (
+            set "QT_PATH=!CHECK_PATH!"
+            goto :eof
+        )
+        set "CHECK_PATH=E:\Qt\%%v\%%c"
+        if exist "!CHECK_PATH!\bin\qmake.exe" (
+            set "QT_PATH=!CHECK_PATH!"
+            goto :eof
+        )
+    )
+)
+
+REM 尝试查找Program Files中的Qt安装
+if exist "C:\Program Files\Qt" (
+    for /d %%d in ("C:\Program Files\Qt\*") do (
+        for /f "tokens=1,2 delims=." %%a in ("%%~nd") do (
+            if %%a geq 6 (
+                for %%c in (msvc2022_64 msvc2019_64 mingw_64) do (
+                    set "CHECK_PATH=%%d\%%c"
+                    if exist "!CHECK_PATH!\bin\qmake.exe" (
+                        set "QT_PATH=!CHECK_PATH!"
+                        goto :eof
+                    )
+                )
+            )
+        )
+    )
+)
+
 goto :eof
 
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 REM  函数: 使用 winget 安装依赖
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 :install_deps_winget
 echo.
 echo %CYAN%正在安装依赖...%NC%
@@ -316,14 +384,14 @@ if defined NEED_QT (
 echo %GREEN%[√] 依赖安装完成!%NC%
 goto :eof
 
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 REM  函数: 显示手动安装说明
-REM ═══════════════════════════════════════════════════════════════
+REM ==============================================================
 :show_manual_install
 echo.
-echo %WHITE%════════════════════════════════════════════════════════════════%NC%
+echo %WHITE%=================================================================%NC%
 echo %WHITE%  请手动安装以下依赖:%NC%
-echo %WHITE%════════════════════════════════════════════════════════════════%NC%
+echo %WHITE%=================================================================%NC%
 echo.
 
 if defined NEED_CMAKE (
